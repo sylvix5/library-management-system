@@ -1,12 +1,36 @@
-import { Route, Routes } from 'react-router-dom';
-import HomePage from './pages/HomePage.jsx';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import Navbar from './components/Navbar.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import { ReadingListProvider } from './context/ReadingListContext.jsx';
 import BookDetail from './pages/BookDetail.jsx';
+import HomePage from './pages/HomePage.jsx';
+import LoginPage from './pages/LoginPage.jsx';
+import RegisterPage from './pages/RegisterPage.jsx';
+import SpaceBookingPage from './pages/SpaceBookingPage.jsx';
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/books/:id" element={<BookDetail />} />
-    </Routes>
+    <ReadingListProvider>
+        <Navbar />
+        <main className="mx-auto max-w-6xl p-4">
+          <Routes>
+            {/* Your existing routes stay right here */}
+            <Route path="/" element={<HomePage />} />
+            <Route path="/books/:id" element={<BookDetail />} />
+
+            {/* New auth & protected space-booking routes */}
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route
+              path="/book-space"
+              element={
+                <ProtectedRoute>
+                  <SpaceBookingPage />
+                </ProtectedRoute>
+              }
+            />
+          </Routes>
+        </main>
+    </ReadingListProvider>
   );
 }
